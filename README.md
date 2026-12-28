@@ -105,9 +105,9 @@ _________________________________________________________________
 
 The model is trained on the labeled dataset using **ADAM** optimization algorithms and **Binary Crossentropy** loss function. The performance metric of accuracy is computed to evaluate the model's classification performance.
 
-The tweets are split into training and validation data before the `tf.data` pipeline is created, and only the Kaggle training tweets are used.
+The tweets are split into training and validation data before the `tf.data` pipeline is created, and only the Kaggle training tweets are used. In the third notebook, 5,628 tweets are used for training and 1,875 for validation.
 
-**The following two plots come from an earlier version and are not valid.** In that version, validation tweets were mixed into the training data in every epoch. Three of the notebooks also used a second dataset that contains the Kaggle test tweets. So, the validation accuracy of about 99% does not show how well the model classifies new tweets. The plots will be replaced after the notebooks are run again.
+The following plots are from the third notebook. The saved model has a validation accuracy of **75.7%**. It is the model with the lowest validation loss (epoch 18). After that, the model overfits: the training accuracy reaches 99.9%, but the validation accuracy goes down to about 71%. The saved models of the other three notebooks have a validation accuracy of 76.1% to 78.6%.
 
 #### 7.1 Training and validation plot
 
