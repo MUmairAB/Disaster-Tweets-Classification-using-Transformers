@@ -103,7 +103,11 @@ _________________________________________________________________
 
 ## 7. Model Training and Evaluation
 
-The model is trained on the labeled dataset using **ADAM** optimization algorithms and **Binay Crossentropy**loss function. The performance metric of accuracy is computed to evaluate the model's classification performance. Visualizations and additional evaluation techniques are employed to gain further insights into the model's effectiveness.
+The model is trained on the labeled dataset using **ADAM** optimization algorithms and **Binary Crossentropy** loss function. The performance metric of accuracy is computed to evaluate the model's classification performance.
+
+The tweets are split into training and validation data before the `tf.data` pipeline is created, and only the Kaggle training tweets are used. In the third notebook, 5,628 tweets are used for training and 1,875 for validation.
+
+The following plots are from the third notebook. The saved model has a validation accuracy of **75.7%**. It is the model with the lowest validation loss (epoch 18). After that, the model overfits: the training accuracy reaches 99.9%, but the validation accuracy goes down to about 71%. The saved models of the other three notebooks have a validation accuracy of 76.1% to 78.6%.
 
 #### 7.1 Training and validation plot
 
@@ -115,8 +119,8 @@ The model is trained on the labeled dataset using **ADAM** optimization algorith
 
 ## 8. Deployment and Application
 
-The trained model can be deployed to predict the disaster relevance of new, unseen tweets. This capability allows organizations, news agencies, and disaster relief organizations to programmatically monitor Twitter and identify tweets that require immediate attention and action.
+The model is not deployed. A model of this type could help news agencies and disaster relief organizations to find tweets about real disasters.
 
 ## 9. Conclusion
 
-In conclusion, this project presents a machine-learning solution for tweet classification, specifically determining the disaster relevance of tweets. By leveraging the power of Transformer models and incorporating NLP techniques, the developed model can accurately classify tweets as disaster-related or non-disaster-related. The project has practical applications in real-time emergency monitoring, assisting in efficient resource allocation and timely responses to critical situations. Further enhancements and optimizations can be explored to improve the model's performance and expand its utility in disaster management.
+In conclusion, this project presents a machine-learning solution for tweet classification, specifically determining the disaster relevance of tweets. It implements an encoder-only Transformer with custom Keras layers. Further enhancements and optimizations can be explored to improve the model's performance and expand its utility in disaster management.
